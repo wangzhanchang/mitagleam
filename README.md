@@ -1,10 +1,10 @@
 # MitaGleam · 弥它灵光
 
-> 偶尔，多一个更远的角度。
+> 偶尔的灵光，让创造涌现。
+
+这个 DSH 插件，不是多给一个答案，是改变答案生成的路径。
 
 ![MitaGleam 示意图](docs/mark_interaction.png)
-
-MitaGleam 是给 DeepSeek Harness（DSH）的一个安静创意旁注插件。它不抢着替你回答，只在某个来自别处的角度真的给当前回答添了一点值得的东西时，才在句末留下一枚小绿标；点开，是两三句自然语言短释。用不上，它就不作声。
 
 ## 安装（DSH）
 
@@ -12,8 +12,8 @@ MitaGleam 是给 DeepSeek Harness（DSH）的一个安静创意旁注插件。�
 
 ### 方式一：下载安装文件（推荐，不需要 Git）
 
-1. 打开本项目的 [Releases](https://github.com/wangzhanchang/mitagleam/releases/latest)，下载 `mitagleam-0.4.1-dsh-plugin.zip` 或 `mitagleam-0.4.1.tgz`。
-2. 如果下载的是 zip，解压到一个以后不会删的文件夹，例如 `D:\MitaGleam\mitagleam-0.4.1`；`.tgz` 不用解压。
+1. 打开本项目的 [Releases](https://github.com/wangzhanchang/mitagleam/releases/latest)，下载 `mitagleam-0.4.2-dsh-plugin.zip` 或 `mitagleam-0.4.2.tgz`。
+2. 如果下载的是 zip，解压到一个以后不会删的文件夹，例如 `D:\MitaGleam\mitagleam-0.4.2`；`.tgz` 不用解压。
 3. 打开 DSH，点左侧 **插件**，再点右上角 **添加插件**。
 4. 在“包名或地址”里填入解压后的文件夹**完整路径**，或者 `.tgz` 文件的完整路径，然后点 **安装**。
 5. 进入任意对话，顶部出现绿色 **MitaGleam** 标志就表示装好了（空白首页不显示）。

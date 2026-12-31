@@ -1,5 +1,5 @@
 /**
- * MitaGleam · 创造性涌现（Client 半 v0.4.1 绿标旁注版）
+ * MitaGleam · 创造性涌现（Client 半 v0.4.2 绿标旁注版）
  *
  * 可见部分组成：
  *   - conversation.session.header.utilities 里常驻绿色 MitaGleam 品牌标；

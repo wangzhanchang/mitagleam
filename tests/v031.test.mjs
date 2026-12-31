@@ -74,4 +74,4 @@ assert.throws(() => parseJudgeReport(JSON.stringify({ scores: { A: { structure: 
 assert.throws(() => parseJudgeReport('not json', ['A']), /不是 JSON 对象/);
 
 assert.ok(tokenizeForOverlap('阴轨 回扫').has('c:阴轨'));
-  console.log('MitaGleam v0.4.1 lib tests: PASS');
+  console.log('MitaGleam v0.4.2 lib tests: PASS');

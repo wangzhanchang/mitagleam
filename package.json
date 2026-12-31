@@ -1,7 +1,7 @@
 {
   "name": "mitagleam",
-  "version": "0.4.1",
-  "description": "MitaGleam（弥它灵光） is a quiet creative-sidekick plugin for DeepSeek Harness (DSH): a green MitaGleam badge in the conversation header, and a tiny green mark only when an idea from another field genuinely improves an answer. Click the mark for a plain-language note; the full lab stays behind the badge.",
+  "version": "0.4.2",
+  "description": "MitaGleam (弥它灵光) — occasionally, a flash of insight lets creativity emerge. A DSH plugin that doesn't add another answer; it changes the path by which answers are generated.",
   "license": "MIT",
   "author": "MitaGleam contributors",
   "homepage": "https://github.com/wangzhanchang/mitagleam#readme",
