@@ -50,7 +50,8 @@
           "灵光",
           "回答",
           "答案生成",
-          "旁注",
+          "改变答案生成路径",
+          "远域角度",
           "创意",
           "写作"
         ],
@@ -58,12 +59,12 @@
       },
       "versions": [
         {
-          "version": "0.4.2",
-          "publishTimestamp": 1798744220,
+          "version": "1.0.0",
+          "publishTimestamp": 1798744847,
           "source": {
             "type": "git",
             "url": "https://github.com/wangzhanchang/mitagleam",
-            "commit": "d34d76fab68af71477205f9b199f361d9b6d4670"
+            "commit": "fc12fbb890e8fe7de0a2224a14517c8294b9a94b"
           },
           "engines": {
             "dsh": "^0.4.0-rc.1"
