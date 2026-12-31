@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "title": {
+    "en": "MitaGleam plugins",
+    "zh": "MitaGleam · 弥它灵光 插件索引"
+  },
+  "description": {
+    "en": "Plugins from the MitaGleam project.",
+    "zh": "来自 MitaGleam 项目的 DSH 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "creative": {
+        "title": {
+          "en": "Creativity & Writing",
+          "zh": "灵感与写作"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "mitagleam",
+      "title": {
+        "en": "MitaGleam (弥它灵光) · DSH creative-sidekick plugin with green marks",
+        "zh": "MitaGleam · 弥它灵光（DSH 绿标旁注插件）"
+      },
+      "description": {
+        "en": "A quiet creative-sidekick plugin for DeepSeek Harness (DSH): a green MitaGleam badge sits in the header, and a tiny green mark appears at a sentence's end only when an idea from another field genuinely improves the answer. Click it for a plain-language note; the full lab stays behind the header badge.",
+        "zh": "一个安静待在 DSH 里的创意旁注插件：顶部常驻绿色 MitaGleam，只在某个意想不到的角度真的让回答多出一个值得的点时，句末才多一枚小绿标；点开是两三句人话，完整实验台收在顶部标志里。"
+      },
+      "icon": "icon.svg",
+      "author": "MitaGleam contributors",
+      "homepage": "https://github.com/wangzhanchang/mitagleam#readme",
+      "repository": {
+        "url": "https://github.com/wangzhanchang/mitagleam"
+      },
+      "metadata": {
+        "category": "creative",
+        "keywords": [
+          "MitaGleam",
+          "弥它灵光",
+          "米塔灵光",
+          "米塔格瑞",
+          "mita gleam",
+          "DSH",
+          "creative thinking",
+          "lateral thinking",
+          "灵感",
+          "旁注",
+          "创意",
+          "写作"
+        ],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.4.1",
+          "publishTimestamp": 1798742122,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/wangzhanchang/mitagleam",
+            "commit": "697c84d315376f14c0b96de8dd4fdb64bdafcc07"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
