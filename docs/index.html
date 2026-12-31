@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MitaGleam · 弥它灵光｜让回答变得不一样的 DSH 插件</title>
+<meta name="description" content="MitaGleam（弥它灵光）是给 DeepSeek Harness（DSH）的插件：偶尔带来一个来自别处的角度，让整份回答变得不一样。不是多给一个答案，是改变答案生成的路径。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MitaGleam · 弥它灵光">
+<meta property="og:description" content="这个 DSH 插件，不是多给一个答案，是改变答案生成的路径。">
+<meta property="og:image" content="https://wangzhanchang.github.io/mitagleam/mark_interaction.png">
+<meta property="og:url" content="https://wangzhanchang.github.io/mitagleam/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root {
+    --cream: #f5f2e9;
+    --paper: #fffdf7;
+    --ink: #1b2a22;
+    --muted: #68756c;
+    --green: #1b9d66;
+    --green-dark: #126b45;
+    --mint: #e6f3eb;
+    --gold: #c9972d;
+    --line: #dfe3d9;
+    --shadow: 0 20px 60px rgba(42, 64, 50, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background:
+        radial-gradient(900px 520px at 86% -4%, rgba(27,157,102,.13), transparent 65%),
+        radial-gradient(760px 440px at 4% 18%, rgba(201,151,45,.10), transparent 70%),
+        var(--cream);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: .2px; }
+.brand-icon { width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(42,64,50,.08); }
+.brand-icon img { width: 30px; height: 30px; display: block; }
+.nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--green-dark); }
+.nav a.nav-btn { border: 1px solid var(--line); background: rgba(255,255,255,.65); padding: 7px 14px; border-radius: 999px; color: var(--ink); }
+
+.hero { text-align: center; padding: 72px 0 42px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.72); border: 1px solid var(--line); color: var(--green-dark); font-size: 13px; letter-spacing: .6px; }
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(27,157,102,.12); }
+.hero h1 { margin: 0 auto 25px; max-width: 980px; color: #143b2a; font-size: clamp(46px, 7vw, 86px); line-height: 1.08; letter-spacing: -.025em; font-weight: 800; }
+.hero h1 .light { color: var(--green); }
+.lead { margin: 0 auto 18px; max-width: 900px; font-size: clamp(21px, 2.7vw, 31px); line-height: 1.52; font-weight: 700; letter-spacing: -.01em; }
+.desc { margin: 0 auto; max-width: 760px; color: var(--muted); font-size: 17px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--green); color: #fff; box-shadow: 0 14px 32px rgba(27,157,102,.28); }
+.btn.primary:hover { background: var(--green-dark); }
+.btn.ghost { background: rgba(255,255,255,.72); border: 1px solid var(--line); color: var(--ink); }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn .arrow { font-size: 16px; line-height: 1; }
+.meta { margin: 17px auto 0; color: var(--muted); font-size: 13px; }
+
+.section { padding: 42px 0; }
+.section-label { margin: 0 0 8px; color: var(--green-dark); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.section h2 { margin: 0 0 10px; color: #173b2b; font-size: clamp(28px, 4vw, 43px); line-height: 1.25; letter-spacing: -.015em; }
+.section .sub { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 760px; }
+
+.demo { padding-top: 16px; }
+.shot { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 13px; }
+.caption { margin: 13px auto 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.point { background: rgba(255,253,247,.86); border: 1px solid var(--line); border-radius: 18px; padding: 24px 23px; }
+.point .num { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; margin-bottom: 14px; border-radius: 10px; background: var(--mint); color: var(--green-dark); font-weight: 800; font-size: 14px; letter-spacing: .5px; }
+.point h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.4; }
+.point p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.point strong { color: var(--ink); }
+
+.install { padding-top: 28px; }
+.install-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.step { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; box-shadow: 0 10px 30px rgba(42,64,50,.045); }
+.step .stepno { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--green); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 12px; }
+.step h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+.step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.step code { font-family: Consolas, "Courier New", monospace; font-size: 13px; background: #f2f5f0; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; color: #28533d; }
+.note { margin: 18px 0 0; color: var(--muted); font-size: 13.5px; }
+details.advanced { margin-top: 22px; background: rgba(255,255,255,.58); border: 1px solid var(--line); border-radius: 14px; padding: 0 19px; }
+details.advanced summary { cursor: pointer; padding: 15px 0; font-weight: 700; color: #2d4d3e; font-size: 14.5px; list-style: none; }
+details.advanced summary::-webkit-details-marker { display: none; }
+details.advanced summary::before { content: "+"; display: inline-block; width: 20px; color: var(--green-dark); font-weight: 800; }
+details.advanced[open] summary::before { content: "−"; }
+details.advanced .inner { padding: 0 0 18px; color: var(--muted); font-size: 14px; }
+details.advanced .inner p { margin: 0 0 11px; }
+.copy-row { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.copy-row code { flex: 1 1 260px; display: block; padding: 9px 11px; border-radius: 8px; background: #f4f6f1; border: 1px solid var(--line); color: #315745; font-family: Consolas, "Courier New", monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.copy-btn { cursor: pointer; border: 0; border-radius: 8px; background: var(--green); color: #fff; font: inherit; font-size: 13px; font-weight: 700; padding: 8px 15px; white-space: nowrap; }
+.copy-btn:hover { background: var(--green-dark); }
+
+.boundary { padding-top: 32px; }
+.boundary-panel { background: linear-gradient(135deg, #1c3e2f, #142d23); color: #eef6ef; border-radius: 24px; padding: 32px 34px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; align-items: start; box-shadow: var(--shadow); }
+.boundary-panel .section-label { color: #93d2ae; }
+.boundary-panel h2 { color: #fff; margin-bottom: 0; }
+.boundary-panel ul { margin: 0; padding-left: 20px; color: #d5e5da; font-size: 14.5px; }
+.boundary-panel li { margin-bottom: 7px; }
+.boundary-panel li:last-child { margin-bottom: 0; }
+.boundary-panel strong { color: #fff; }
+
+.cta { padding-top: 40px; text-align: center; }
+.cta h2 { margin-bottom: 8px; }
+.cta p { margin: 0 auto 24px; color: var(--muted); }
+footer { padding: 40px 0 34px; text-align: center; color: var(--muted); font-size: 12.5px; }
+footer a { color: var(--green-dark); text-decoration: none; }
+
+@media (max-width: 900px) {
+    .grid3, .install-steps { grid-template-columns: 1fr; }
+    .boundary-panel { grid-template-columns: 1fr; padding: 27px 24px; gap: 14px; }
+}
+@media (max-width: 640px) {
+    .nav { gap: 12px; }
+    .nav a:not(.repo) { display: none; }
+    .topbar { padding: 16px 0; }
+    .hero { padding: 40px 0 28px; }
+    .hero h1 { font-size: clamp(40px, 12vw, 62px); }
+    .lead { font-size: 21px; }
+    .desc { font-size: 15.5px; }
+    .actions { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; }
+    .section { padding: 30px 0; }
+    .shot { padding: 7px; border-radius: 16px; }
+    .point, .step { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header class="topbar">
+        <a class="brand" href="./" aria-label="MitaGleam 首页">
+            <span class="brand-icon"><img src="icon.svg" alt=""></span>
+            <span>MitaGleam · 弥它灵光</span>
+        </a>
+        <nav class="nav" aria-label="页面导航">
+            <a href="#how">看效果</a>
+            <a href="#install">怎么装</a>
+            <a href="https://github.com/wangzhanchang/mitagleam" target="_blank" rel="noopener">GitHub 源码</a>
+            <a class="nav-btn" href="#install">下载安装</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p class="eyebrow"><span class="dot"></span>给 DeepSeek Harness（DSH）的插件 · 开源免费 · MIT</p>
+        <h1>偶尔的灵光，<br><span class="light">让创造涌现。</span></h1>
+        <p class="lead">这个 DSH 插件，不是多给一个答案，是改变答案生成的路径。</p>
+        <p class="desc">MitaGleam（弥它灵光）会在回答开始生成前，偶尔递来一个来自别处的角度，让整份回答变得不一样。</p>
+        <div class="actions">
+            <a class="btn primary" href="https://github.com/wangzhanchang/mitagleam/releases/download/v1.0.0/mitagleam-1.0.0-dsh-plugin.zip">下载 zip 安装包 <span class="arrow">↓</span></a>
+            <a class="btn ghost" href="#install">三步安装说明</a>
+        </div>
+        <p class="meta">当前版本 v1.0.0 · 支持 DeepSeek Harness 0.4.0-rc.1 桌面版 · 本地安装不需要 Git</p>
+    </section>
+
+    <section class="demo" id="how">
+        <figure class="shot">
+            <img src="mark_interaction.png" width="1800" height="1050" alt="MitaGleam 交互示意：回答因一个来自别处的角度而不同，只有特别好的点才留下绿色 MitaGleam">
+        </figure>
+        <figcaption class="caption">答案会因那个来自别处的角度而不同；小绿标只是记号，主动点开才看到来路与边界。</figcaption>
+    </section>
+
+    <section class="section">
+        <p class="section-label">它到底在做什么</p>
+        <h2>改变的是整份回答，<br>不是回答后面另贴一句。</h2>
+        <div class="grid3">
+            <article class="point">
+                <span class="num">01</span>
+                <h3>回答开始前，递来一个角度</h3>
+                <p>它会在后台先观察，攒下一些还没成形的念头。答案开始生成前，最多把其中一条来自别处的角度递给主模型，用不用由主模型判断。</p>
+            </article>
+            <article class="point">
+                <span class="num">02</span>
+                <h3>一旦采用，会影响整份回答</h3>
+                <p>主模型觉得它确实能让回答明显更好、更新、更站得住时，才会把它用进回答的构思与生成。<strong>不是先按原思路写完，再在句末补一句。</strong></p>
+            </article>
+            <article class="point">
+                <span class="num">03</span>
+                <h3>只有特别好的点，才留小绿标</h3>
+                <p>小绿标只是“那个特别关键、特别亮的点被用上了”的记号，<strong>不是主功能</strong>。整条回答最多一枚；点开才看到两三句人话。</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section install" id="install">
+        <p class="section-label">怎么装</p>
+        <h2>三步装好，不需要 Git。</h2>
+        <p class="sub">先确认你用的是 DeepSeek Harness 0.4.0-rc.1 桌面版；其他版本和平台尚未验证。</p>
+        <div class="install-steps">
+            <article class="step">
+                <span class="stepno">1</span>
+                <h3>下载并解压</h3>
+                <p>下载 zip 安装包，解压到一个以后不会删的文件夹，例如 <code>D:\MitaGleam\mitagleam-1.0.0</code>。</p>
+            </article>
+            <article class="step">
+                <span class="stepno">2</span>
+                <h3>打开 DSH 添加插件</h3>
+                <p>打开 DSH，点左侧 <strong>插件</strong>，再点 <strong>添加插件</strong>。在“包名或地址”里填入解压后文件夹的<strong>完整路径</strong>。</p>
+            </article>
+            <article class="step">
+                <span class="stepno">3</span>
+                <h3>安装，看到顶部绿标</h3>
+                <p>点 <strong>安装</strong>。进入任意对话，顶部出现绿色 <strong>MitaGleam</strong> 标志就表示装好了；空白首页不显示。</p>
+            </article>
+        </div>
+        <p class="note">目前还没有 npm 一键安装。上面用 zip 本地安装的方法不需要 Git；通过 GitHub 地址或“发现”安装才需要电脑里有 Git。</p>
+        <details class="advanced">
+            <summary>我已经会用 DSH 的“发现”：用索引安装</summary>
+            <div class="inner">
+                <p>先打开“自定义插件索引”，再在“发现 → 添加索引源”里填入下面的地址，之后搜索“弥它灵光”或“MitaGleam”。通过“发现”安装需要本机有 Git。</p>
+                <div class="copy-row">
+                    <code id="index-url">https://raw.githubusercontent.com/wangzhanchang/mitagleam/main/market/index.json</code>
+                    <button class="copy-btn" type="button" data-copy="https://raw.githubusercontent.com/wangzhanchang/mitagleam/main/market/index.json">复制地址</button>
+                </div>
+            </div>
+        </details>
+    </section>
+
+    <section class="section boundary">
+        <div class="boundary-panel">
+            <div>
+                <p class="section-label">先把边界说清</p>
+                <h2>它不会做什么</h2>
+            </div>
+            <ul>
+                <li><strong>不保证每次都有新角度。</strong> 没有真正值得用的角度，它就不打扰，回答照常生成。</li>
+                <li><strong>不是第二个答案。</strong> 它不抢着回答，也不替主模型另发一段“MitaGleam 觉得……”。</li>
+                <li><strong>可能会增加用量。</strong> 它会在后台以较低频率调用当前会话模型；记下的想法、素材和记录只保存在本机，可按会话关闭；停用或卸载后不再运行。</li>
+                <li><strong>绿标不是质量认证。</strong> 它只表示那个特别亮的点被用上了，可能漏标或错标，也不声称意识。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section cta">
+        <h2>想看源码，或者提个建议？</h2>
+        <p>MitaGleam 开源在 GitHub，许可证 MIT。zip 安装包在 Release 页面，README 里有完整安装说明。</p>
+        <div class="actions">
+            <a class="btn primary" href="https://github.com/wangzhanchang/mitagleam" target="_blank" rel="noopener">打开 GitHub 仓库</a>
+            <a class="btn ghost" href="https://github.com/wangzhanchang/mitagleam/releases/latest" target="_blank" rel="noopener">查看 Release 页面</a>
+        </div>
+    </section>
+
+    <footer>
+        MitaGleam（弥它灵光）是独立开发的第三方 DSH 插件，不是 DeepSeek 官方产品。<br>
+        开源 · MIT · Made for DeepSeek Harness
+    </footer>
+</div>
+<script>
+(function () {
+    var buttons = document.querySelectorAll('[data-copy]');
+    for (var i = 0; i < buttons.length; i += 1) {
+        buttons[i].addEventListener('click', function () {
+            var button = this;
+            var text = button.getAttribute('data-copy');
+            var original = button.textContent;
+            var done = function () {
+                button.textContent = '已复制';
+                setTimeout(function () { button.textContent = original; }, 1600);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done).catch(function () {
+                    button.textContent = '请手动复制';
+                    setTimeout(function () { button.textContent = original; }, 1800);
+                });
+            } else {
+                button.textContent = '请手动复制';
+                setTimeout(function () { button.textContent = original; }, 1800);
+            }
+        });
+    }
+}());
+</script>
+</body>
+</html>
