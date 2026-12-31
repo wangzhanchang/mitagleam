@@ -1,5 +1,5 @@
 /**
- * MitaGleam · 创造性涌现（Client 半 v0.4.2 绿标旁注版）
+ * MitaGleam · 创造性涌现（Client 半 v1.0.0 回答生成版）
  *
  * 可见部分组成：
  *   - conversation.session.header.utilities 里常驻绿色 MitaGleam 品牌标；
@@ -26,7 +26,7 @@ window.__ModuleLoader__.load({
       scanning: '阴轨回扫中…',
       candidateCount: '{n} 条候选隔离',
       loadError: '读取状态失败：',
-      description: '阳轨照常推进；安静观察会有界回扫并跨会话取长期记忆。候选先隔离：若本会话开关开启，回答前可有一条可选远域材料递给主线，由主线自行决定是否采用；其余候选等你回涌或归档。',
+      description: '主线照常推进；安静观察会有界回扫并跨会话取长期记忆。候选先隔离：若本会话开关开启，回答开始生成前最多递入一条可选远域角度，由主模型判断是否采用并参与整份回答；其余候选等你回涌或归档。',
       start: '开阴轨回扫',
       starting: '阴轨回扫中…',
       stop: '截断回扫',
@@ -52,7 +52,7 @@ window.__ModuleLoader__.load({
       confirmClear: '清除本会话的全部候选与回看记录？已经回涌到主线的消息不会被撤销。',
       noSession: '没有当前会话',
       loading: '正在读取阴轨状态…',
-      noCandidates: '还没有候选。点「开阴轨回扫」后，阴轨会在隔离区生成候选；若本会话开启静默观察，之后可能出现可选旁注，是否采用由主线判断。',
+      noCandidates: '还没有候选。点「开阴轨回扫」后，阴轨会在隔离区生成候选；若本会话开启静默观察，之后可能在回答开始生成前递入一条可选远域角度，由主模型判断是否采用并融入整份回答。',
       goal: '当时目标',
       seed: '素材 / 提示',
       contextExcerpt: '回看材料摘要',
@@ -76,7 +76,7 @@ window.__ModuleLoader__.load({
       history: '回看更早扫描（{n}）',
       clear: '清除本会话候选',
       noCandidatesInScan: '这次没有产生候选。',
-      scanningDetail: '阴轨正在回扫并隔离生成候选；完成后不会自动作为消息回涌，是否生成可选旁注由上方静默观察开关决定。',
+      scanningDetail: '阴轨正在回扫并隔离生成候选；完成后不会自动作为消息回涌，是否在回答开始生成前递入可选远域角度由上方静默观察开关决定。',
       boundary: '候选是生成物，不是结论；O/E 是工程代理不是论文实测；回涌后的主线消息本插件不能撤回；不冒充意识。',
       criteria: '五要素：显轨在跑 · 阴轨伏扫 · 结构化偏离 · 延迟判别 · 非线性回涌',
       criteriaConsolidation: '固化判据：可切换 · 跨会话保存 · 可回看 · 可改策略 · 可观测/截断/审计',
@@ -95,14 +95,14 @@ window.__ModuleLoader__.load({
       memorySave: '把素材存入长期库',
       memorySaved: '已存入跨会话长期素材库。',
       memoryEmpty: '先在上面的“回扫素材 / 远域提示”填写内容。',
-      asideConfigLabel: '本会话静默观察与自动旁注：{state}',
+      asideConfigLabel: '本会话静默观察与自动远域角度：{state}',
       asideOn: '开',
       asideOff: '关',
       asideEnableBtn: '开启静默观察',
       asideDisableBtn: '关闭静默观察',
-      asideEnableDone: '已开启静默观察与自动旁注。',
-      asideDisableDone: '已关闭静默观察与自动旁注；手动实验台仍可用。',
-      asideOffers: '本会话已递出 {n} 次自动旁注',
+      asideEnableDone: '已开启静默观察与自动远域角度。',
+      asideDisableDone: '已关闭静默观察与自动远域角度；手动实验台仍可用。',
+      asideOffers: '本会话已递出 {n} 次自动远域角度',
       stateNoticeLabel: '状态提示：',
       persistErrorLabel: '状态保存异常：',
       quietSource: '安静观察',
