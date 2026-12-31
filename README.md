@@ -6,6 +6,35 @@
 
 MitaGleam 是给 DeepSeek Harness（DSH）的一个安静创意旁注插件。它不抢着替你回答，只在某个来自别处的角度真的给当前回答添了一点值得的东西时，才在句末留下一枚小绿标；点开，是两三句自然语言短释。用不上，它就不作声。
 
+## 安装（DSH）
+
+以下以 **DeepSeek Harness 0.4.0-rc.1 桌面版** 为准；其他平台和版本尚未验证。
+
+### 方式一：下载安装文件（推荐，不需要 Git）
+
+1. 打开本项目的 [Releases](https://github.com/wangzhanchang/mitagleam/releases/latest)，下载 `mitagleam-0.4.1-dsh-plugin.zip` 或 `mitagleam-0.4.1.tgz`。
+2. 如果下载的是 zip，解压到一个以后不会删的文件夹，例如 `D:\MitaGleam\mitagleam-0.4.1`；`.tgz` 不用解压。
+3. 打开 DSH，点左侧 **插件**，再点右上角 **添加插件**。
+4. 在“包名或地址”里填入解压后的文件夹**完整路径**，或者 `.tgz` 文件的完整路径，然后点 **安装**。
+5. 进入任意对话，顶部出现绿色 **MitaGleam** 标志就表示装好了（空白首页不显示）。
+6. 需要更新时，先在插件页移除旧版，再按同样的方法安装新版。
+
+### 方式二：从 GitHub 安装（需要电脑已安装 Git）
+
+在 DSH 的 **插件 → 添加插件** 里输入：
+
+`https://github.com/wangzhanchang/mitagleam`
+
+然后点 **安装**。这条方式需要本机已安装 Git，并且网络能访问 GitHub。
+
+### 方式三：在 DSH 的“发现”里搜到
+
+如果打开了 DSH 的“自定义插件索引”，可以在 **发现 → 添加索引源** 里填入：
+
+`https://raw.githubusercontent.com/wangzhanchang/mitagleam/main/market/index.json`
+
+之后搜索 **MitaGleam** 或 **弥它灵光** 就能找到。通过这个索引安装走 GitHub，也需要本机已安装 Git。
+
 ## 你会看到什么
 
 - 对话顶部常驻一枚绿色 MitaGleam 标志；点开它进入实验台。

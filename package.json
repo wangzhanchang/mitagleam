@@ -1,9 +1,32 @@
 {
-  "name": "@local/mitagleam",
-  "version": "0.4.0",
-  "private": true,
-  "license": "MIT",
+  "name": "mitagleam",
+  "version": "0.4.1",
   "description": "MitaGleam（弥它灵光） is a quiet creative-sidekick plugin for DeepSeek Harness (DSH): a green MitaGleam badge in the conversation header, and a tiny green mark only when an idea from another field genuinely improves an answer. Click the mark for a plain-language note; the full lab stays behind the badge.",
+  "license": "MIT",
+  "author": "MitaGleam contributors",
+  "homepage": "https://github.com/wangzhanchang/mitagleam#readme",
+  "bugs": {
+    "url": "https://github.com/wangzhanchang/mitagleam/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wangzhanchang/mitagleam.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "ai-assistant",
+    "creative-thinking",
+    "lateral-thinking",
+    "idea-generation",
+    "writing-assistant",
+    "conversation-ui",
+    "local-first",
+    "inspiration"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "scripts": {
     "test": "node tests/lib.v02.test.mjs && node tests/v031.test.mjs && node tests/state-recovery.test.mjs"
@@ -12,7 +35,8 @@
     ".": "./index.js",
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
   },
   "files": [
     "index.js",

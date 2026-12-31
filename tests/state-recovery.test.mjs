@@ -76,7 +76,7 @@ try {
   let state = readJson(normal.stateFile);
   assert.equal(state.memory[0].id, 'mem-normal');
   assert.equal(state.audit[0].type, 'plugin.loaded');
-  assert.equal(state.audit[0].data.pluginVersion, '0.4.0');
+  assert.equal(state.audit[0].data.pluginVersion, '0.4.1');
   assert.ok(fs.existsSync(normal.stateFile + '.bak'));
   assert.equal(readJson(normal.stateFile + '.bak').memory[0].id, 'mem-normal');
 
@@ -158,4 +158,4 @@ try {
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }
 
-console.log('MitaGleam v0.4.0 state recovery tests: PASS');
+  console.log('MitaGleam v0.4.1 state recovery tests: PASS');

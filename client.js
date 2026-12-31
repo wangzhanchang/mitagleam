@@ -1,5 +1,5 @@
 /**
- * MitaGleam · 创造性涌现（Client 半 v0.4.0 绿标旁注版）
+ * MitaGleam · 创造性涌现（Client 半 v0.4.1 绿标旁注版）
  *
  * 可见部分组成：
  *   - conversation.session.header.utilities 里常驻绿色 MitaGleam 品牌标；
@@ -10,7 +10,7 @@
  * 只和 Host 的同源认证路由通信，不直接读写会话、不执行工具。
  */
 window.__ModuleLoader__.load({
-  id: '@local/mitagleam',
+  id: 'mitagleam',
   factory(require) {
     const React = require('react');
     const h = React.createElement;

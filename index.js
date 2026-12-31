@@ -1,5 +1,5 @@
 /**
- * MitaGleam · 创造性涌现（Host 半 v0.4.0 绿标旁注版 + 自检修补）
+ * MitaGleam · 创造性涌现（Host 半 v0.4.1 绿标旁注版 + 自检修补）
  *
  * 职责：
  *   - 阳轨照常工作；阴轨按需或低唤醒定时回扫当前会话 + 跨会话长期记忆；
@@ -38,7 +38,7 @@ import {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(HERE, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
-const PLUGIN_VERSION = '0.4.0';
+const PLUGIN_VERSION = '0.4.1';
 const API = '/__mitagleam';
 const MAX_BODY = 256 * 1024;
 const MAX_SCANS = 48;
